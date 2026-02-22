@@ -19,8 +19,9 @@ export function getJobPriority(priority: Priority): number {
 export function getOrCreateQueue(projectName: string): Queue<BrainsJob> {
   const name = getQueueName(projectName);
   if (!queues.has(name)) {
+    // Cast needed: top-level ioredis types may differ from bullmq's bundled ioredis
     const queue = new Queue<BrainsJob>(name, {
-      connection: getRedisConnection(),
+      connection: getRedisConnection() as any,
       defaultJobOptions: {
         removeOnComplete: { count: 100 },
         removeOnFail: { count: 50 },
@@ -48,8 +49,9 @@ export function createWorker(
   opts?: Partial<WorkerOptions>
 ): Worker<BrainsJob> {
   const name = getQueueName(projectName);
+  // Cast needed: top-level ioredis types may differ from bullmq's bundled ioredis
   const worker = new Worker<BrainsJob>(name, processor, {
-    connection: getRedisConnection(),
+    connection: getRedisConnection() as any,
     concurrency: 1,
     ...opts,
   });

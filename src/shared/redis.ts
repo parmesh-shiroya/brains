@@ -1,14 +1,14 @@
-import IORedis from 'ioredis';
+import { Redis } from 'ioredis';
 import { createLogger } from './logger.js';
 
 const logger = createLogger('redis');
 
-let connection: IORedis | null = null;
+let connection: Redis | null = null;
 
-export function getRedisConnection(): IORedis {
+export function getRedisConnection(): Redis {
   if (!connection) {
     const url = process.env.REDIS_URL || 'redis://localhost:6379';
-    connection = new IORedis(url, {
+    connection = new Redis(url, {
       maxRetriesPerRequest: null,
       enableReadyCheck: false,
       retryStrategy(times: number) {
@@ -19,7 +19,7 @@ export function getRedisConnection(): IORedis {
     });
 
     connection.on('connect', () => logger.info('Redis connected'));
-    connection.on('error', (err) => logger.error({ err }, 'Redis error'));
+    connection.on('error', (err: Error) => logger.error({ err }, 'Redis error'));
     connection.on('close', () => logger.warn('Redis connection closed'));
   }
   return connection;
