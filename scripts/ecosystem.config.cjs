@@ -1,0 +1,32 @@
+module.exports = {
+  apps: [
+    {
+      name: 'brains-orchestrator',
+      script: 'dist/orchestrator/index.js',
+      cwd: __dirname + '/..',
+      autorestart: true,
+      max_restarts: 10,
+      restart_delay: 5000,
+      watch: false,
+      env: { NODE_ENV: 'production' },
+      error_file: '~/.brains/logs/orchestrator-error.log',
+      out_file: '~/.brains/logs/orchestrator-out.log',
+      merge_logs: true,
+      time: true,
+    },
+    {
+      name: 'brains-worker',
+      script: 'dist/worker/index.js',
+      cwd: __dirname + '/..',
+      autorestart: true,
+      max_restarts: 10,
+      restart_delay: 5000,
+      watch: false,
+      env: { NODE_ENV: 'production' },
+      error_file: '~/.brains/logs/worker-error.log',
+      out_file: '~/.brains/logs/worker-out.log',
+      merge_logs: true,
+      time: true,
+    },
+  ],
+};
